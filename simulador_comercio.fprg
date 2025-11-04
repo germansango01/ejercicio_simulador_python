@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="flujo_german_contreras"/>
+        <attribute name="authors" value="germa"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-10-27 12:03:34 a. m."/>
+        <attribute name="created" value="Z2VybWE7REVTS1RPUC1DUUtQNkFDOzIwMjUtMTAtMjY7MTA6MTA6MjMgcC4gbS47MzA1Mw=="/>
+        <attribute name="edited" value="Z2VybWE7REVTS1RPUC1DUUtQNkFDOzIwMjUtMTAtMjY7MTA6NDY6MDMgcC4gbS47OTtBbHVtbmVfdGFyZGExO0xUMkJTMjYxMjc7MjAyNS0wOS0xOTsiMDM6NDY6MTQgIjtnZXJtYW5fY29udHJlcmFzX3BhYzEuZnByZzs5MDI1"/>
+        <attribute name="edited" value="Z2VybWE7REVTS1RPUC1DUUtQNkFDOzIwMjUtMTAtMjc7MTI6MDM6MzQgYS4gbS47MTE7MzIwMg=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Declaro variables principales&#13;&#10;"/>
+            <declare name="opcion" type="Integer" array="False" size=""/>
+            <declare name="mensaje" type="String" array="False" size=""/>
+            <comment text="Comienzo el bucle del sistema para validar seleccion del usuario."/>
+            <do expression="opcion != 5">
+                <assign variable="opcion" expression="selectOption()"/>
+                <if expression="opcion == 1">
+                    <then>
+                        <comment text="Usuario selecciono opci&#243;n 1."/>
+                        <assign variable="mensaje" expression="showProductsList()"/>
+                    </then>
+                    <else>
+                        <if expression="opcion == 2">
+                            <then>
+                                <comment text="Usuario selecciono opci&#243;n 2."/>
+                                <assign variable="mensaje" expression="addProductToCart()"/>
+                            </then>
+                            <else>
+                                <if expression="opcion == 3">
+                                    <then>
+                                        <comment text="Usuario selecciono opci&#243;n 3."/>
+                                        <assign variable="mensaje" expression="removeProductFromCart()"/>
+                                    </then>
+                                    <else>
+                                        <if expression="opcion == 4">
+                                            <then>
+                                                <comment text="Usuario selecciono 4."/>
+                                                <assign variable="mensaje" expression="checkout()"/>
+                                            </then>
+                                            <else>
+                                                <comment text="Usuario selecciono 5.&#13;&#10;Cerrar el programa."/>
+                                                <assign variable="mensaje" expression="&quot;Carrito de compras cerrado. &#161;Hasta pronto!&quot;"/>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <comment text="Muestro todos los mensajes del sistema principal."/>
+                <output expression="mensaje" newline="True"/>
+            </do>
+            <comment text="Termina la ejecucion del programa."/>
+        </body>
+    </function>
+    <function name="addProductToCart" type="String" variable="msj">
+        <parameters/>
+        <body>
+            <declare name="msj" type="String" array="False" size=""/>
+            <assign variable="msj" expression="&quot;Agregar items a carrito de compras&quot;"/>
+        </body>
+    </function>
+    <function name="checkout" type="String" variable="msj">
+        <parameters/>
+        <body>
+            <declare name="msj" type="String" array="False" size=""/>
+            <assign variable="msj" expression="&quot;Finalizar compra \nActualizar stock de los productos&quot;"/>
+        </body>
+    </function>
+    <function name="removeProductFromCart" type="String" variable="msj">
+        <parameters/>
+        <body>
+            <declare name="msj" type="String" array="False" size=""/>
+            <assign variable="msj" expression="&quot;Eliminar items de carrito de compras&quot;"/>
+        </body>
+    </function>
+    <function name="selectOption" type="Integer" variable="select">
+        <parameters/>
+        <body>
+            <comment text="Declaro variable select interno"/>
+            <declare name="select" type="Integer" array="False" size=""/>
+            <comment text="Muestro las indicaciones al usuario."/>
+            <output expression="&quot;-----------------------------------------&quot;" newline="True"/>
+            <output expression="&quot;Simulador de comercio online&quot;" newline="True"/>
+            <output expression="&quot;1 - Listar productos.&quot;" newline="True"/>
+            <output expression="&quot;2 - A&#241;adir al carrito.&quot;" newline="True"/>
+            <output expression="&quot;3 - Eliminar del carrito.&quot;" newline="True"/>
+            <output expression="&quot;4 - Finalizar compra.&quot;" newline="True"/>
+            <output expression="&quot;5 - Salir.&quot;" newline="True"/>
+            <output expression="&quot;-----------------------------------------&quot;" newline="True"/>
+            <output expression="&quot;Elije una opci&#243;n 1 - 5: &quot;" newline="True"/>
+            <input variable="select"/>
+            <if expression="select &gt;= 1 &amp;&amp; select &lt;= 5">
+                <then>
+                    <comment text="Valido si la opcion seleccionada es 5"/>
+                </then>
+                <else>
+                    <comment text="Creo bucle para validar solo opciones permitidas 1, 2, 3, 4, 5"/>
+                    <while expression="select != 1 &amp;&amp; select != 2 &amp;&amp; select != 3 &amp;&amp; select != 4 &amp;&amp; select != 5">
+                        <comment text="Si ingresa un valor invalido lo obligo a escribir uno que sea permitido"/>
+                        <output expression="&quot;Ingrese opc&#243;n valida (1 - 5)&quot;" newline="True"/>
+                        <input variable="select"/>
+                    </while>
+                </else>
+            </if>
+            <comment text="retorno el valor correcto seleccionado a la funcion principal."/>
+        </body>
+    </function>
+    <function name="showProductsList" type="String" variable="msj">
+        <parameters/>
+        <body>
+            <declare name="msj" type="String" array="False" size=""/>
+            <declare name="products" type="String" array="True" size="5"/>
+            <assign variable="msj" expression="&quot;Mostrar listado de productos&quot;"/>
+        </body>
+    </function>
+</flowgorithm>

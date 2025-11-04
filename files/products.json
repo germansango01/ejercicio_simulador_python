@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "name": "Camisa",
+        "price": 25.5,
+        "stock": 40
+    },
+    {
+        "id": 2,
+        "name": "Pantalón",
+        "price": 50.0,
+        "stock": 30
+    },
+    {
+        "id": 3,
+        "name": "Zapatos",
+        "price": 75.99,
+        "stock": 20
+    },
+    {
+        "id": 4,
+        "name": "Medias",
+        "price": 15.99,
+        "stock": 30
+    },
+    {
+        "id": 5,
+        "name": "Gorra",
+        "price": 10,
+        "stock": 25
+    }
+]
